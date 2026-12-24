@@ -3,7 +3,7 @@
 > 🧠 = מקום שבו המשימה דורשת להראות את החשיבה שלכם (הכרעה / הנתונים שלכם / ביקורת / מהכיתה).
 > ההכרעות והנימוקים הם חלק מהמסמך, לא תוספת.
 
-**צוות:** ____ · **מאגר קוד:** ____ · **לוח ניהול:** ____
+**צוות:** ____ · **מאגר קוד:** https://github.com/hilalamer67/exam-bank · **לוח ניהול:** https://github.com/users/hilalamer67/projects/1
 
 ## 1. חזון המוצר
 ### 1.1 חזון במשפט אחד
@@ -53,8 +53,9 @@
 | Claude Code, משוב על הטיוטה הראשונה | משוב בלבד (חלקים ריקים, מבנה הסיפורים, משתמשים וסיפורים שחסרים); הטיוטה עצמה לא שונתה | ____ | ____ |
 | Claude Code, שלד קוד ו-CI | שלד Vite + React + TS, ‏oxlint, בדיקות יחידה ואינטגרציה (Vitest), הגדרות Supabase מקומי, `.github/workflows/ci.yml`, README; כל הקבצים מסומנים `ai-assisted` | ____ | ____ |
 | Claude Code, תכנון לוח זמנים | הצעת תוכנית עבודה עד 29.12 (docs/plan-to-29-12.md) | ____ | ____ |
-| Claude Code, סקר משתמשים | טיוטת שאלות (docs/survey-draft.md) | ____ | ____ |
-| Claude Code, Product Backlog | הצעה של 36 ישויות, בלי עדיפויות, הערכות או MVP (docs/backlog-proposal.md) | ____ | ____ |
+| Claude Code, סקר משתמשים | שאלות הסקר, הופצו ב-24.12 (docs/survey-draft.md) | לא שינינו | ____ |
+| Claude Code, Product Backlog | הצעה של 38 ישויות, בלי עדיפויות, הערכות או MVP (docs/backlog-proposal.md), והכנסתן ל-GitHub Issues ולוח GitHub Projects | ____ | ____ |
+| Claude Code, מודל נתונים | הצעת טבלאות והרשאות לפי החלטות הצוות (docs/data-model-proposal.md) | ____ | ____ |
 
 ## נספח ב': טיוטה ראשונה (לפני AI)
 (להעתיק מ-docs/first-draft-before-ai.md)
