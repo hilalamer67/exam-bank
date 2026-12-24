@@ -1,0 +1,11 @@
+.env
+.env.local
+.env.*.local
+node_modules
+dist
+coverage
+.DS_Store
+.idea
+.vscode/*
+supabase/.temp
+supabase/.branches

@@ -1,0 +1,16 @@
+# סוג ישות
+- { name: feature,      color: "1d76db", description: "תכונה / סיפור משתמש" }
+- { name: bug,          color: "d73a4a", description: "באג" }
+- { name: tech-debt,    color: "fbca04", description: "חוב טכני" }
+- { name: spike,        color: "5319e7", description: "בדיקת אילוץ / אי-ודאות" }
+# תחום
+- { name: "area:server", color: "0e8a16", description: "צד שרת" }
+- { name: "area:client", color: "0e8a16", description: "צד לקוח" }
+- { name: "area:infra",  color: "0e8a16", description: "תשתית / CI / סביבות" }
+- { name: "area:tests",  color: "0e8a16", description: "בדיקות" }
+# ספרינט
+- { name: sprint-1, color: "c5def5", description: "" }
+- { name: sprint-2, color: "c5def5", description: "" }
+- { name: sprint-3, color: "c5def5", description: "" }
+# שימוש ב-AI (חובה לפי הנחיות המשימה)
+- { name: ai-assisted, color: "f9a03f", description: "קוד/תוכן שנוצר בעזרת AI ועבר Review אנושי" }

@@ -1,0 +1,1 @@
+-- Seed data for local development only. Never put real student data here.
