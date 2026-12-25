@@ -1,8 +1,9 @@
-// ai-assisted: app shell. Shows the sign-in screen until there is a session (S-01).
+// ai-assisted: app shell. Shows the sign-in screen until there is a session (S-01), then the course page (S-06).
 import { useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { AuthForm } from './auth/AuthForm'
 import { useSession } from './auth/useSession'
+import { CoursePage } from './courses/CoursePage'
 
 export default function App({ client }: { client: SupabaseClient }) {
   const session = useSession(client)
@@ -19,11 +20,14 @@ export default function App({ client }: { client: SupabaseClient }) {
       {session === undefined && <p role="status">טוען...</p>}
       {session === null && <AuthForm client={client} />}
       {session && (
-        <section className="card">
-          <p>שלום, {session.user.user_metadata.display_name || session.user.email}</p>
-          <button type="button" onClick={signOut}>התנתקות</button>
+        <>
+          <header className="account">
+            <p>שלום, {session.user.user_metadata.display_name || session.user.email}</p>
+            <button type="button" className="link" onClick={signOut}>התנתקות</button>
+          </header>
           {signOutFailed && <p role="alert" className="error">ההתנתקות נכשלה. נסו שוב.</p>}
-        </section>
+          <CoursePage client={client} />
+        </>
       )}
     </main>
   )
