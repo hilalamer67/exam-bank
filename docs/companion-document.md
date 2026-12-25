@@ -59,6 +59,7 @@
 | Claude Code, מודל נתונים | הצעת טבלאות והרשאות לפי החלטות הצוות (docs/data-model-proposal.md) | ____ | ____ |
 | Claude Code, קוד I-04 | migration ראשון לארבע טבלאות ובדיקות אינטגרציה (`supabase/migrations`, `tests/integration/data-model.test.ts`) | ____ | ____ |
 | Claude Code, קוד I-05 | הרשאות RLS לפי הטבלה ב-`docs/data-model-proposal.md` (`supabase/migrations/20261225170000_access_policies.sql`) ובדיקות אינטגרציה למה שמותר ולמה שאסור (`tests/integration/access-policies.test.ts`) | ____ | ____ |
+| Claude Code, קוד T-03a | אחסון קבצים פרטי, PDF בלבד עד 20MB, והרשאות לקבצים (`supabase/migrations/20261225180000_material_files.sql`) ובדיקות אינטגרציה (`tests/integration/material-files.test.ts`) | ____ | ____ |
 | Claude Code, קוד S-01 | הרשמה עם קוד הצטרפות והתחברות: migration, מסך (`src/auth`), בדיקות יחידה ואינטגרציה | ____ | ____ |
 
 ## נספח ב': טיוטה ראשונה (לפני AI)

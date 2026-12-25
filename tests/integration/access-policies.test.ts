@@ -66,7 +66,7 @@ describe.skipIf(!hasLocalSupabase)('access policies', () => {
     kind: 'exam',
     title: 'מבחן לדוגמה',
     year: 2026,
-    file_path: `test/${randomUUID()}.pdf`,
+    file_path: `${uploader.id}/${randomUUID()}.pdf`,
     ...overrides,
   })
 
