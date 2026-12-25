@@ -1,4 +1,4 @@
-// ai-assisted: S-06 and S-07, the course page. The queries are replaced; they are checked against
+// ai-assisted: S-06, S-07 and S-08, the course page. The queries are replaced; they are checked against
 // a real database in tests/integration/course-page.test.ts.
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -93,11 +93,63 @@ describe('CoursePage', () => {
     await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument())
   })
 
+  describe('filters', () => {
+    const filter = (label: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } })
+    const titles = () => screen.queryAllByRole('listitem').map((row) => within(row).getByRole('button').textContent)
+
+    async function openCourse() {
+      vi.mocked(fetchMaterials).mockResolvedValue([
+        material({ title: 'מבחן 2026', year: 2026 }),
+        material({ title: 'מבחן 2025', year: 2025 }),
+        material({ title: 'סיכום 2025', year: 2025, kind: 'summary' }),
+      ])
+      render(<CoursePage client={client} />)
+      await choose('c1')
+      await screen.findByLabelText('שנה')
+    }
+
+    it('offers each year of the course once, newest first', async () => {
+      await openCourse()
+      const options = within(screen.getByLabelText('שנה')).getAllByRole('option')
+      expect(options.map((option) => option.textContent)).toEqual(['כל השנים', '2026', '2025'])
+    })
+
+    it('filters by type, by year, by both, and back to everything', async () => {
+      await openCourse()
+      expect(titles()).toEqual(['מבחן 2026', 'מבחן 2025', 'סיכום 2025'])
+      filter('שנה', '2025')
+      expect(titles()).toEqual(['מבחן 2025', 'סיכום 2025'])
+      filter('סוג', 'exam')
+      expect(titles()).toEqual(['מבחן 2025'])
+      expect(screen.queryByRole('region', { name: 'סיכומים' })).not.toBeInTheDocument()
+      filter('שנה', '')
+      expect(titles()).toEqual(['מבחן 2026', 'מבחן 2025'])
+      filter('סוג', '')
+      expect(titles()).toHaveLength(3)
+    })
+
+    it('tells an empty year apart from an empty course', async () => {
+      await openCourse()
+      filter('שנה', '2026')
+      expect(screen.getByText('אין סיכומים מהשנה הזאת.')).toBeInTheDocument()
+      expect(screen.queryByText('עדיין אין סיכומים בקורס הזה.')).not.toBeInTheDocument()
+    })
+
+    it('starts over in another course', async () => {
+      await openCourse()
+      filter('שנה', '2026')
+      await choose('c2')
+      expect(await screen.findByLabelText('שנה')).toHaveValue('')
+    })
+  })
+
   it('says when a course has no material', async () => {
     render(<CoursePage client={client} />)
     await choose('c1')
     expect(await screen.findByText('עדיין אין מבחנים בקורס הזה.')).toBeInTheDocument()
     expect(screen.getByText('עדיין אין סיכומים בקורס הזה.')).toBeInTheDocument()
+    expect(screen.queryByLabelText('שנה')).not.toBeInTheDocument()
   })
 
   it('says when there are no courses', async () => {

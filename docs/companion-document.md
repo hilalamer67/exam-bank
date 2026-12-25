@@ -111,6 +111,8 @@
 | Claude Code, קוד T-03b | בדיקת סוג וגודל קובץ לפני העלאה: PDF בלבד עד 20MB, כולל בדיקת כותרת `%PDF-` והודעות בעברית (`src/upload/validateFile.ts`, `validateFile.test.ts`) | ____ | ____ |
 | Claude Code, קוד S-06 | עמוד קורס: בחירת קורס, מבחנים וסיכומים לפי שנה (`src/courses`), בדיקות יחידה ואינטגרציה | ____ | ____ |
 | Claude Code, קוד S-07 | פתיחת קובץ בלשונית חדשה עם קישור זמני ל-5 דקות (`src/courses/openFile.ts`, `queries.ts`), בדיקות יחידה ואינטגרציה | ____ | ____ |
+| Claude Code, קוד S-08 | סינון לפי סוג ושנה בעמוד הקורס (`src/courses/CoursePage.tsx`), בדיקות יחידה | ____ | ____ |
+| Claude Code, פרויקט Supabase | הדרכה בהקמה, וכיבוי אישור המייל ואורך סיסמה 8 דרך ה-CLI (ה-16) | ____ | ____ |
 
 ## נספח ב': טיוטה ראשונה (לפני AI)
 (להעתיק מ-docs/first-draft-before-ai.md)
