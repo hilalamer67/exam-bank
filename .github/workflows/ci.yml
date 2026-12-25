@@ -58,8 +58,9 @@ jobs:
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit,realtime
       - name: Export local keys
         run: |
-          supabase status -o env | grep -E '^(API_URL|ANON_KEY)=' | \
-            sed -e 's/^API_URL=/SUPABASE_URL=/' -e 's/^ANON_KEY=/SUPABASE_ANON_KEY=/' -e 's/"//g' >> "$GITHUB_ENV"
+          supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=' | \
+            sed -e 's/^API_URL=/SUPABASE_URL=/' -e 's/^ANON_KEY=/SUPABASE_ANON_KEY=/' \
+                -e 's/^SERVICE_ROLE_KEY=/SUPABASE_SERVICE_ROLE_KEY=/' -e 's/"//g' >> "$GITHUB_ENV"
       - run: npm run test:integration
       - if: always()
         run: supabase stop
