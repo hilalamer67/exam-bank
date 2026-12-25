@@ -4,6 +4,7 @@
 
 - המסמך המלווה: [docs/companion-document.md](docs/companion-document.md)
 - הטיוטה הראשונה (לפני AI): [docs/first-draft-before-ai.md](docs/first-draft-before-ai.md)
+- ארכיטקטורה ו-API: [docs/architecture.md](docs/architecture.md)
 - המשימה: [docs/assignment.pdf](docs/assignment.pdf)
 
 ## הרצה מקומית
@@ -32,7 +33,7 @@ npm run dev
 
 ## עבודה עם Git
 
-- `main` מוגן: עובדים ב-branch לכל ישות בבקלוג, למשל `feature/KEY-12-upload-file`.
+- לא עובדים ישירות על `main` (הסכם בצוות; GitHub לא מאפשר לאכוף את זה ב-repo פרטי חינמי). branch לכל ישות בבקלוג, למשל `feat/S-07-open-file`.
 - כל commit ו-PR מציינים את מזהה הישות בלוח הניהול.
 - כל PR עובר Code Review של חבר צוות נוסף ו-CI ירוק לפני מיזוג.
 - קוד שנוצר בעזרת AI מסומן בתווית `ai-assisted` ומקבל שורה בנספח ה-AI.
