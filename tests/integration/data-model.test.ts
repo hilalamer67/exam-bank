@@ -16,7 +16,6 @@ const newClient = (key: string) =>
 
 describe.skipIf(!hasLocalSupabase)('core tables', () => {
   let admin: SupabaseClient
-  const password = randomUUID()
   const email = `student-${randomUUID()}@example.test`
   const courseCode = `T-${randomUUID().slice(0, 8)}`
   let userId = ''
@@ -36,7 +35,6 @@ describe.skipIf(!hasLocalSupabase)('core tables', () => {
     admin = newClient(serviceKey)
     const user = await admin.auth.admin.createUser({
       email,
-      password,
       email_confirm: true,
       user_metadata: { join_code: LOCAL_JOIN_CODE, display_name: 'סטודנט בדיקה' },
     })
@@ -120,13 +118,5 @@ describe.skipIf(!hasLocalSupabase)('core tables', () => {
       const { error } = await newClient(anonKey).from(table).select('*')
       expect(error?.code).toBe(PERMISSION_DENIED)
     })
-  })
-
-  it('is closed to signed-in users until I-05 adds policies', async () => {
-    const student = newClient(anonKey)
-    const signIn = await student.auth.signInWithPassword({ email, password })
-    expect(signIn.error).toBeNull()
-    const { error } = await student.from('materials').select('*')
-    expect(error?.code).toBe(PERMISSION_DENIED)
   })
 })

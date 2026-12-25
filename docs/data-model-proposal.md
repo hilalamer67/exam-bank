@@ -2,7 +2,7 @@
 
 > מבוסס על ההחלטות ב-[decisions.md](decisions.md). ההחלטה הארכיטקטונית היא של הצוות, והיא נסגרת באישור ה-PR של I-04.
 >
-> **מה מומש ב-I-04:** `profiles`, `courses`, `course_lecturers`, `materials`, ב-`supabase/migrations`. הטבלאות סגורות לגישה מהדפדפן עד I-05. `lecturer_reviews` תיווסף עם S-15, שלא נמצא בספרינט 1.
+> **מה מומש ב-I-04:** `profiles`, `courses`, `course_lecturers`, `materials`, ב-`supabase/migrations`. ההרשאות שבטבלה למטה מומשו ב-I-05, חוץ מדירוג והערה של מרצה. `lecturer_reviews` תיווסף עם S-15, שלא נמצא בספרינט 1.
 
 ## טבלאות
 | טבלה | שדות עיקריים | בשביל מה |
