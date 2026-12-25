@@ -59,6 +59,7 @@
 | Claude Code, Product Backlog | הצעה של 38 ישויות, בלי עדיפויות, הערכות או MVP (docs/backlog-proposal.md), והכנסתן ל-GitHub Issues ולוח GitHub Projects | ____ | ____ |
 | Claude Code, מודל נתונים | הצעת טבלאות והרשאות לפי החלטות הצוות (docs/data-model-proposal.md) | ____ | ____ |
 | Claude Code, קוד I-04 | migration ראשון לארבע טבלאות ובדיקות אינטגרציה (`supabase/migrations`, `tests/integration/data-model.test.ts`) | ____ | ____ |
+| Claude Code, קוד I-05 | הרשאות RLS לפי הטבלה ב-`docs/data-model-proposal.md` (`supabase/migrations/20261225170000_access_policies.sql`) ובדיקות אינטגרציה למה שמותר ולמה שאסור (`tests/integration/access-policies.test.ts`) | ____ | ____ |
 | Claude Code, קוד S-01 | הרשמה עם קוד הצטרפות והתחברות: migration, מסך (`src/auth`), בדיקות יחידה ואינטגרציה | ____ | ____ |
 | Claude Code, קוד T-03b | בדיקת סוג וגודל קובץ לפני העלאה: PDF בלבד עד 20MB, כולל בדיקת כותרת `%PDF-` והודעות בעברית (`src/upload/validateFile.ts`, `validateFile.test.ts`) | ____ | ____ |
 
