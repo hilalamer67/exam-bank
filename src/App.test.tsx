@@ -19,7 +19,9 @@ function setup(initialSession: unknown = null, { loading = false } = {}) {
     signUp: vi.fn().mockResolvedValue({ data: { session: {} }, error: null }),
     signOut: vi.fn().mockResolvedValue({ error: null }),
   }
-  render(<App client={{ auth } as unknown as SupabaseClient} />)
+  // No courses: the course page has its own tests.
+  const from = () => ({ select: () => ({ order: async () => ({ data: [], error: null }) }) })
+  render(<App client={{ auth, from } as unknown as SupabaseClient} />)
   const setSession = (session: unknown) => act(() => notify('TEST', session))
   if (!loading) setSession(initialSession)
   return { auth, setSession }
@@ -103,6 +105,7 @@ describe('App', () => {
   it('greets a signed-in user and signs out', async () => {
     const { auth, setSession } = setup({ user: { email: 'noa@example.test', user_metadata: { display_name: 'נועה' } } })
     expect(screen.getByText('שלום, נועה')).toBeInTheDocument()
+    expect(await screen.findByText('עדיין אין קורסים במאגר.')).toBeInTheDocument()
     press('התנתקות')
     await waitFor(() => expect(auth.signOut).toHaveBeenCalled())
     setSession(null)

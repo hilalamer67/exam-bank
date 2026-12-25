@@ -63,6 +63,7 @@
 | Claude Code, קוד T-03a | אחסון קבצים פרטי, PDF בלבד עד 20MB, והרשאות לקבצים (`supabase/migrations/20261225180000_material_files.sql`) ובדיקות אינטגרציה (`tests/integration/material-files.test.ts`) | ____ | ____ |
 | Claude Code, קוד S-01 | הרשמה עם קוד הצטרפות והתחברות: migration, מסך (`src/auth`), בדיקות יחידה ואינטגרציה | ____ | ____ |
 | Claude Code, קוד T-03b | בדיקת סוג וגודל קובץ לפני העלאה: PDF בלבד עד 20MB, כולל בדיקת כותרת `%PDF-` והודעות בעברית (`src/upload/validateFile.ts`, `validateFile.test.ts`) | ____ | ____ |
+| Claude Code, קוד S-06 | עמוד קורס: בחירת קורס, מבחנים וסיכומים לפי שנה (`src/courses`), בדיקות יחידה ואינטגרציה | ____ | ____ |
 
 ## נספח ב': טיוטה ראשונה (לפני AI)
 (להעתיק מ-docs/first-draft-before-ai.md)
