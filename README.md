@@ -15,6 +15,8 @@ supabase start                  # דורש Docker
 npm run dev
 ```
 
+הרשמה דורשת קוד הצטרפות. בסביבה המקומית הקוד הוא `local-dev-code` (מתוך `supabase/seed.sql`). בסביבה אמיתית קובעים אותו ידנית במסד הנתונים, לפי ההוראות בראש `supabase/migrations/20261225150000_join_code_signup.sql`, ולא שומרים אותו ב-repo.
+
 ## בדיקות ואיכות
 
 | פקודה | מה היא עושה |
@@ -23,7 +25,7 @@ npm run dev
 | `npm run typecheck` | בדיקת טיפוסים (TypeScript) |
 | `npm test` | בדיקות יחידה (Vitest) |
 | `npm run test:coverage` | בדיקות יחידה + דוח כיסוי ב-`coverage/` |
-| `npm run test:integration` | בדיקות אינטגרציה מול Supabase מקומי (צריך `SUPABASE_URL` ו-`SUPABASE_ANON_KEY`) |
+| `npm run test:integration` | בדיקות אינטגרציה מול Supabase מקומי (צריך `SUPABASE_URL`,‏ `SUPABASE_ANON_KEY` ו-`SUPABASE_SERVICE_ROLE_KEY`) |
 | `npm run build` | build לייצור |
 
 ה-CI (`.github/workflows/ci.yml`) מריץ את כל אלה בכל PR ובכל push ל-main.

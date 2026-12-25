@@ -57,6 +57,8 @@
 | Claude Code, סיכום הסקר | סיכום ביניים של 3 תשובות ושתי הצעות לשינוי עדיפות (docs/survey-results.md); הצוות בחר בסינון | ____ | ____ |
 | Claude Code, Product Backlog | הצעה של 38 ישויות, בלי עדיפויות, הערכות או MVP (docs/backlog-proposal.md), והכנסתן ל-GitHub Issues ולוח GitHub Projects | ____ | ____ |
 | Claude Code, מודל נתונים | הצעת טבלאות והרשאות לפי החלטות הצוות (docs/data-model-proposal.md) | ____ | ____ |
+| Claude Code, קוד I-04 | migration ראשון לארבע טבלאות ובדיקות אינטגרציה (`supabase/migrations`, `tests/integration/data-model.test.ts`) | ____ | ____ |
+| Claude Code, קוד S-01 | הרשמה עם קוד הצטרפות והתחברות: migration, מסך (`src/auth`), בדיקות יחידה ואינטגרציה | ____ | ____ |
 
 ## נספח ב': טיוטה ראשונה (לפני AI)
 (להעתיק מ-docs/first-draft-before-ai.md)
