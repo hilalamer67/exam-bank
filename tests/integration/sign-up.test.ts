@@ -34,7 +34,8 @@ describe.skipIf(!hasLocalSupabase)('sign-up with a join code', () => {
     ['an empty code', { join_code: '' }],
   ])('rejects %s and creates no account', async (_name, data) => {
     const { email, error } = await signUp({ display_name: 'בדיקה', ...data })
-    expect(error?.code).toBe('unexpected_failure')
+    expect(error?.status).toBe(500)
+    expect(error?.message).toBe('Database error saving new user')
 
     const signIn = await newClient(anonKey).auth.signInWithPassword({ email, password })
     expect(signIn.error?.code).toBe('invalid_credentials')

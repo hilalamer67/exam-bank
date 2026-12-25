@@ -12,11 +12,12 @@ const MESSAGES: Record<string, string> = {
   over_email_send_rate_limit: 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',
 }
 
-export function authErrorMessage(error: { code?: string }, mode: AuthMode): string {
+export function authErrorMessage(error: { code?: string; status?: number }, mode: AuthMode): string {
   const known = error.code && MESSAGES[error.code]
   if (known) return known
-  // The database rejects a wrong join code, but Auth reports it only as a general failure.
-  if (mode === 'signUp' && error.code === 'unexpected_failure') {
+  // The database rejects a wrong join code, but Auth reports it as a plain 500,
+  // and supabase-js drops the error code of every 5xx response.
+  if (mode === 'signUp' && error.status === 500) {
     return 'ההרשמה נכשלה. בדקו שקוד ההצטרפות נכון ונסו שוב.'
   }
   return 'משהו השתבש. בדקו את החיבור לאינטרנט ונסו שוב.'

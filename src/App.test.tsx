@@ -78,7 +78,7 @@ describe('App', () => {
 
   it('points to the join code when the database rejects the sign-up', async () => {
     const { auth } = setup()
-    auth.signUp.mockResolvedValue({ data: {}, error: { code: 'unexpected_failure' } })
+    auth.signUp.mockResolvedValue({ data: {}, error: { status: 500, code: undefined } })
     fillSignUp()
     expect(await screen.findByRole('alert')).toHaveTextContent('קוד ההצטרפות')
   })
