@@ -3,19 +3,7 @@
 import { randomUUID } from 'node:crypto'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-
-const url = process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321'
-const anonKey = process.env.SUPABASE_ANON_KEY ?? ''
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? ''
-
-if (process.env.CI && (!anonKey || !serviceKey)) {
-  throw new Error('Supabase keys are missing in CI: integration tests must not be skipped')
-}
-
-const isLocal = ['127.0.0.1', 'localhost'].includes(new URL(url).hostname)
-if (serviceKey && !isLocal) {
-  throw new Error('These tests write and delete data: run them only against a local Supabase')
-}
+import { anonKey, hasLocalSupabase, LOCAL_JOIN_CODE, serviceKey, url } from './local-supabase'
 
 // Postgres error codes
 const CHECK_VIOLATION = '23514'
@@ -26,7 +14,7 @@ const PERMISSION_DENIED = '42501'
 const newClient = (key: string) =>
   createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
 
-describe.skipIf(!anonKey || !serviceKey)('core tables', () => {
+describe.skipIf(!hasLocalSupabase)('core tables', () => {
   let admin: SupabaseClient
   const password = randomUUID()
   const email = `student-${randomUUID()}@example.test`
@@ -46,12 +34,14 @@ describe.skipIf(!anonKey || !serviceKey)('core tables', () => {
 
   beforeAll(async () => {
     admin = newClient(serviceKey)
-    const user = await admin.auth.admin.createUser({ email, password, email_confirm: true })
+    const user = await admin.auth.admin.createUser({
+      email,
+      password,
+      email_confirm: true,
+      user_metadata: { join_code: LOCAL_JOIN_CODE, display_name: 'סטודנט בדיקה' },
+    })
     if (user.error) throw user.error
     userId = user.data.user.id
-
-    const profile = await admin.from('profiles').insert({ id: userId, display_name: 'סטודנט בדיקה' })
-    if (profile.error) throw profile.error
 
     const course = await admin
       .from('courses')
