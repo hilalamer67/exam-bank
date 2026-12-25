@@ -6,10 +6,19 @@ h1 { font-size: 1.6rem; }
 h2 { font-size: 1.25rem; margin-top: 0; }
 .card { background: #fff; border: 1px solid #d9dde4; border-radius: 8px; padding: 1.5rem; }
 label { display: block; margin-bottom: 1rem; font-weight: 600; }
-input { display: block; box-sizing: border-box; width: 100%; margin-top: 0.25rem; padding: 0.6rem; font: inherit; border: 1px solid #8a93a3; border-radius: 6px; }
+input, select { display: block; box-sizing: border-box; width: 100%; margin-top: 0.25rem; padding: 0.6rem; font: inherit; border: 1px solid #8a93a3; border-radius: 6px; }
 button { padding: 0.6rem 1.2rem; font: inherit; color: #fff; background: #1f5fbf; border: 1px solid #1f5fbf; border-radius: 6px; cursor: pointer; }
 button:disabled { opacity: 0.6; cursor: default; }
 button.link { padding: 0; color: #1f5fbf; background: none; border: 0; text-decoration: underline; }
 :focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+.card + .card { margin-top: 1rem; }
+.account { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.account p { margin: 0; overflow-wrap: anywhere; }
+.materials { margin: 0; padding: 0; list-style: none; }
+.materials li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid #d9dde4; }
+.materials li:first-child { border-top: 0; }
+.materials li > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.meta { flex-shrink: 0; color: #515b6b; }
+.badge { margin-inline-end: 0.5rem; padding: 0.1rem 0.5rem; font-size: 0.85rem; color: #1c2330; background: #ffe9b3; border-radius: 999px; }
 .hint { margin: -0.75rem 0 1rem; font-size: 0.9rem; color: #515b6b; }
 .error { color: #b3261e; }
