@@ -1,0 +1,15 @@
+/* ai-assisted: minimal shared styles. */
+:root { color: #1c2330; background: #f5f6f8; font-family: system-ui, sans-serif; line-height: 1.5; }
+body { margin: 0; }
+main { max-width: 26rem; margin: 3rem auto; padding: 0 1rem; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; margin-top: 0; }
+.card { background: #fff; border: 1px solid #d9dde4; border-radius: 8px; padding: 1.5rem; }
+label { display: block; margin-bottom: 1rem; font-weight: 600; }
+input { display: block; box-sizing: border-box; width: 100%; margin-top: 0.25rem; padding: 0.6rem; font: inherit; border: 1px solid #8a93a3; border-radius: 6px; }
+button { padding: 0.6rem 1.2rem; font: inherit; color: #fff; background: #1f5fbf; border: 1px solid #1f5fbf; border-radius: 6px; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.link { padding: 0; color: #1f5fbf; background: none; border: 0; text-decoration: underline; }
+:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+.hint { margin: -0.75rem 0 1rem; font-size: 0.9rem; color: #515b6b; }
+.error { color: #b3261e; }
