@@ -1,4 +1,5 @@
-// ai-assisted: S-06 and S-07, pick a course, see all of its material on one page and open the files.
+// ai-assisted: S-06, S-07 and S-08, pick a course, see all of its material on one page,
+// filter it by type and year, and open the files.
 import { useCallback, useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { openInNewTab } from './openFile'
@@ -6,8 +7,8 @@ import { fetchCourses, fetchFileUrl, fetchMaterials, type Material } from './que
 import { useLoad } from './useLoad'
 
 const SECTIONS = [
-  { kind: 'exam', title: 'מבחנים', empty: 'עדיין אין מבחנים בקורס הזה.' },
-  { kind: 'summary', title: 'סיכומים', empty: 'עדיין אין סיכומים בקורס הזה.' },
+  { kind: 'exam', title: 'מבחנים', empty: 'עדיין אין מבחנים בקורס הזה.', noMatch: 'אין מבחנים מהשנה הזאת.' },
+  { kind: 'summary', title: 'סיכומים', empty: 'עדיין אין סיכומים בקורס הזה.', noMatch: 'אין סיכומים מהשנה הזאת.' },
 ] as const
 
 const STATUS_LABEL = { approved: '', pending: 'ממתין לאישור', rejected: 'לא אושר' }
@@ -38,23 +39,52 @@ export function CoursePage({ client }: { client: SupabaseClient }) {
 
 function CourseMaterials({ client, courseId }: { client: SupabaseClient; courseId: string }) {
   const { state, retry } = useLoad(useCallback(() => fetchMaterials(client, courseId), [client, courseId]))
+  const [kindFilter, setKindFilter] = useState('')
+  const [yearFilter, setYearFilter] = useState('')
 
   if (state.status === 'loading') return <p role="status">טוען חומרים...</p>
   if (state.status === 'failed') return <LoadError text="לא הצלחנו לטעון את החומרים." retry={retry} />
 
-  return SECTIONS.map(({ kind, title, empty }) => {
-    const items = state.data.filter((material) => material.kind === kind)
-    return (
-      <section key={kind} className="card" aria-labelledby={`${kind}-title`}>
-        <h2 id={`${kind}-title`}>{title}</h2>
-        {items.length === 0 ? <p>{empty}</p> : (
-          <ul className="materials">
-            {items.map((material) => <MaterialRow key={material.id} client={client} material={material} />)}
-          </ul>
-        )}
-      </section>
-    )
-  })
+  // The material arrives newest first, so the years are already in order.
+  const years = [...new Set(state.data.map((material) => material.year))]
+  const sections = SECTIONS.filter(({ kind }) => !kindFilter || kind === kindFilter)
+
+  return (
+    <>
+      {state.data.length > 0 && (
+        <div className="filters">
+          <label>
+            סוג
+            <select value={kindFilter} onChange={(event) => setKindFilter(event.target.value)}>
+              <option value="">הכול</option>
+              {SECTIONS.map(({ kind, title }) => <option key={kind} value={kind}>{title}</option>)}
+            </select>
+          </label>
+          <label>
+            שנה
+            <select value={yearFilter} onChange={(event) => setYearFilter(event.target.value)}>
+              <option value="">כל השנים</option>
+              {years.map((year) => <option key={year} value={year}>{year}</option>)}
+            </select>
+          </label>
+        </div>
+      )}
+      {sections.map(({ kind, title, empty, noMatch }) => {
+        const all = state.data.filter((material) => material.kind === kind)
+        const items = all.filter(({ year }) => !yearFilter || String(year) === yearFilter)
+        return (
+          <section key={kind} className="card" aria-labelledby={`${kind}-title`}>
+            <h2 id={`${kind}-title`}>{title}</h2>
+            {items.length === 0 ? <p>{all.length === 0 ? empty : noMatch}</p> : (
+              <ul className="materials">
+                {items.map((material) => <MaterialRow key={material.id} client={client} material={material} />)}
+              </ul>
+            )}
+          </section>
+        )
+      })}
+    </>
+  )
 }
 
 function MaterialRow({ client, material }: { client: SupabaseClient; material: Material }) {
