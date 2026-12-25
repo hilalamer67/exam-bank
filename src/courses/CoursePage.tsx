@@ -1,7 +1,8 @@
-// ai-assisted: S-06, pick a course and see all of its material on one page.
+// ai-assisted: S-06 and S-07, pick a course, see all of its material on one page and open the files.
 import { useCallback, useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { fetchCourses, fetchMaterials, type Material } from './queries'
+import { openInNewTab } from './openFile'
+import { fetchCourses, fetchFileUrl, fetchMaterials, type Material } from './queries'
 import { useLoad } from './useLoad'
 
 const SECTIONS = [
@@ -48,7 +49,7 @@ function CourseMaterials({ client, courseId }: { client: SupabaseClient; courseI
         <h2 id={`${kind}-title`}>{title}</h2>
         {items.length === 0 ? <p>{empty}</p> : (
           <ul className="materials">
-            {items.map((material) => <MaterialRow key={material.id} material={material} />)}
+            {items.map((material) => <MaterialRow key={material.id} client={client} material={material} />)}
           </ul>
         )}
       </section>
@@ -56,13 +57,32 @@ function CourseMaterials({ client, courseId }: { client: SupabaseClient; courseI
   })
 }
 
-function MaterialRow({ material: { title, year, status } }: { material: Material }) {
+function MaterialRow({ client, material }: { client: SupabaseClient; material: Material }) {
+  const { title, year, status, file_path: path } = material
+  const [opening, setOpening] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  async function open() {
+    setOpening(true)
+    setFailed(false)
+    try {
+      await openInNewTab(() => fetchFileUrl(client, path))
+    } catch {
+      setFailed(true)
+    } finally {
+      setOpening(false)
+    }
+  }
+
   return (
     <li>
-      <span dir="auto">{title}</span>
+      <button type="button" className="link" onClick={open} disabled={opening}>
+        <span dir="auto">{title}</span>
+      </button>
       <span className="meta">
         {STATUS_LABEL[status] && <span className="badge">{STATUS_LABEL[status]}</span>} {year}
       </span>
+      {failed && <p role="alert" className="error">לא הצלחנו לפתוח את הקובץ. נסו שוב.</p>}
     </li>
   )
 }
