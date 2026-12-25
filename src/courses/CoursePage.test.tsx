@@ -9,6 +9,7 @@ import { fetchCourses, fetchFileUrl, fetchMaterials, type Material } from './que
 
 vi.mock('./queries')
 vi.mock('./openFile')
+vi.mock('../upload/uploadMaterial')
 
 const client = {} as SupabaseClient
 const material = (overrides: Partial<Material>): Material => ({
@@ -142,6 +143,23 @@ describe('CoursePage', () => {
       await choose('c2')
       expect(await screen.findByLabelText('שנה')).toHaveValue('')
     })
+  })
+
+  it('shows new material after an upload, even if a filter was hiding it', async () => {
+    vi.mocked(fetchMaterials).mockResolvedValue([material({ title: 'ישן', year: 2020 })])
+    render(<CoursePage client={client} />)
+    await choose('c1')
+    fireEvent.change(await screen.findByLabelText('שנה'), { target: { value: '2020' } })
+    fireEvent.click(screen.getByRole('button', { name: 'העלאת חומר' }))
+
+    const form = screen.getByRole('button', { name: 'העלאה' }).closest('form')!
+    const file = new File(['%PDF-1.4'], 'new.pdf', { type: 'application/pdf' })
+    fireEvent.change(within(form).getByLabelText('קובץ PDF'), { target: { files: [file] } })
+    vi.mocked(fetchMaterials).mockResolvedValue([material({ title: 'חדש', status: 'pending' })])
+    fireEvent.submit(form)
+
+    expect(await screen.findByRole('button', { name: 'חדש' })).toBeInTheDocument()
+    expect(within(form).getByRole('status')).toHaveTextContent('ממתין לאישור')
   })
 
   it('says when a course has no material', async () => {

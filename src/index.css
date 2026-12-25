@@ -23,5 +23,9 @@ button.link { padding: 0; color: #1f5fbf; background: none; border: 0; text-deco
 .materials .error { flex-basis: 100%; margin: 0; }
 .meta { flex-shrink: 0; color: #515b6b; }
 .badge { margin-inline-end: 0.5rem; padding: 0.1rem 0.5rem; font-size: 0.85rem; color: #1c2330; background: #ffe9b3; border-radius: 999px; }
+.open-upload { margin-bottom: 1rem; }
+.upload { margin-bottom: 1rem; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.actions { display: flex; align-items: center; gap: 1rem; }
 .hint { margin: -0.75rem 0 1rem; font-size: 0.9rem; color: #515b6b; }
 .error { color: #b3261e; }

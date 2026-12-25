@@ -1,7 +1,8 @@
 // ai-assisted: S-06, S-07 and S-08, pick a course, see all of its material on one page,
-// filter it by type and year, and open the files.
+// filter it by type and year, and open the files. T-03c adds the upload form.
 import { useCallback, useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { UploadForm } from '../upload/UploadForm'
 import { openInNewTab } from './openFile'
 import { fetchCourses, fetchFileUrl, fetchMaterials, type Material } from './queries'
 import { useLoad } from './useLoad'
@@ -15,6 +16,7 @@ const STATUS_LABEL = { approved: '', pending: 'ממתין לאישור', rejecte
 
 export function CoursePage({ client }: { client: SupabaseClient }) {
   const [courseId, setCourseId] = useState('')
+  const [uploads, setUploads] = useState(0)
   const { state, retry } = useLoad(useCallback(() => fetchCourses(client), [client]))
 
   if (state.status === 'loading') return <p role="status">טוען קורסים...</p>
@@ -32,7 +34,15 @@ export function CoursePage({ client }: { client: SupabaseClient }) {
           ))}
         </select>
       </label>
-      {courseId && <CourseMaterials key={courseId} client={client} courseId={courseId} />}
+      <UploadForm
+        client={client}
+        courses={state.data}
+        courseId={courseId}
+        onCourseChange={setCourseId}
+        onUploaded={() => setUploads((n) => n + 1)}
+      />
+      {/* A new key loads the list again and clears the filters, so the new material is visible. */}
+      {courseId && <CourseMaterials key={`${courseId}-${uploads}`} client={client} courseId={courseId} />}
     </>
   )
 }
