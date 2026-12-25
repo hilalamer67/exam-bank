@@ -2,6 +2,7 @@
 import { randomUUID } from 'node:crypto'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { fetchFileUrl } from '../../src/courses/queries'
 import { anonKey, hasLocalSupabase, LOCAL_JOIN_CODE, serviceKey, url } from './local-supabase'
 
 const BUCKET = 'materials'
@@ -118,6 +119,14 @@ describe.skipIf(!hasLocalSupabase)('material files', () => {
     expect(approved.error).toBeNull()
     expect(await canOpen(otherStudent.client, path)).toBe(true)
     expect(await canOpen(newClient(anonKey), path)).toBe(false)
+  })
+
+  it('gives the app a link that returns the file itself', async () => {
+    const { path } = await uploadMaterial()
+    const response = await fetch(await fetchFileUrl(uploader.client, path))
+    expect(response.headers.get('content-type')).toBe('application/pdf')
+    expect(await response.text()).toBe('%PDF-1.4 test')
+    await expect(fetchFileUrl(otherStudent.client, path)).rejects.toThrow()
   })
 
   it('has no public link', async () => {

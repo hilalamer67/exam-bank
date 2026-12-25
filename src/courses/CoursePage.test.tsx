@@ -1,12 +1,14 @@
-// ai-assisted: S-06, the course page. The queries are replaced; they are checked against
+// ai-assisted: S-06 and S-07, the course page. The queries are replaced; they are checked against
 // a real database in tests/integration/course-page.test.ts.
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CoursePage } from './CoursePage'
-import { fetchCourses, fetchMaterials, type Material } from './queries'
+import { openInNewTab } from './openFile'
+import { fetchCourses, fetchFileUrl, fetchMaterials, type Material } from './queries'
 
 vi.mock('./queries')
+vi.mock('./openFile')
 
 const client = {} as SupabaseClient
 const material = (overrides: Partial<Material>): Material => ({
@@ -15,6 +17,7 @@ const material = (overrides: Partial<Material>): Material => ({
   title: 'מבחן',
   year: 2026,
   status: 'approved',
+  file_path: 'user/file.pdf',
   ...overrides,
 })
 
@@ -62,6 +65,32 @@ describe('CoursePage', () => {
     expect(approved).not.toHaveTextContent(/אישור|אושר/)
     expect(pending).toHaveTextContent('ממתין לאישור')
     expect(rejected).toHaveTextContent('לא אושר')
+  })
+
+  it('opens the file of the clicked material', async () => {
+    vi.mocked(fetchMaterials).mockResolvedValue([
+      material({ title: 'א', file_path: 'user/a.pdf' }),
+      material({ title: 'ב', file_path: 'user/b.pdf' }),
+    ])
+    vi.mocked(fetchFileUrl).mockResolvedValue('https://files.test/b')
+    vi.mocked(openInNewTab).mockImplementation(async (getUrl) => void (await getUrl()))
+    render(<CoursePage client={client} />)
+    await choose('c1')
+    fireEvent.click(await screen.findByRole('button', { name: 'ב' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'ב' })).toBeEnabled())
+    expect(fetchFileUrl).toHaveBeenCalledExactlyOnceWith(client, 'user/b.pdf')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('explains when a file does not open, and lets the user try again', async () => {
+    vi.mocked(fetchMaterials).mockResolvedValue([material({ title: 'א' })])
+    vi.mocked(openInNewTab).mockRejectedValueOnce(new Error('offline'))
+    render(<CoursePage client={client} />)
+    await choose('c1')
+    fireEvent.click(await screen.findByRole('button', { name: 'א' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('לא הצלחנו לפתוח את הקובץ')
+    fireEvent.click(screen.getByRole('button', { name: 'א' }))
+    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument())
   })
 
   it('says when a course has no material', async () => {
