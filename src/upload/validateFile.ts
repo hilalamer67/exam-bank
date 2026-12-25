@@ -25,7 +25,9 @@ async function startsWithPdfHeader(file: Blob): Promise<boolean> {
 export async function validateFile(file: File): Promise<FileCheck> {
   if (file.size === 0) return fail('empty')
   if (file.size > MAX_FILE_BYTES) return fail('tooLarge')
-  const looksLikePdf = file.type === 'application/pdf' && file.name.toLowerCase().endsWith('.pdf')
+  // Some browsers leave the type empty, so an empty type is left to the header check below.
+  const typeAllowed = file.type === '' || file.type === 'application/pdf'
+  const looksLikePdf = typeAllowed && file.name.toLowerCase().endsWith('.pdf')
   if (!looksLikePdf) return fail('notPdf')
   if (!(await startsWithPdfHeader(file))) return fail('notPdf')
   return { ok: true }

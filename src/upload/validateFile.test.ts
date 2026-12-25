@@ -46,6 +46,15 @@ describe('validateFile', () => {
     expect(await validateFile(makeFile(pdfBytes(), 'EXAM.PDF'))).toEqual({ ok: true })
   })
 
+  it('accepts a real PDF when the browser reports no type', async () => {
+    expect(await validateFile(makeFile(pdfBytes(), 'exam.pdf', ''))).toEqual({ ok: true })
+  })
+
+  it('rejects a fake PDF when the browser reports no type', async () => {
+    const fake = makeFile(new TextEncoder().encode('MZ not a pdf'), 'exam.pdf', '')
+    expect(await validateFile(fake)).toMatchObject({ ok: false, code: 'notPdf' })
+  })
+
   it('returns a Hebrew message', async () => {
     const result = await validateFile(makeFile(new Uint8Array()))
     expect(!result.ok && result.message).toMatch(/[א-ת]/)
