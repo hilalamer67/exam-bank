@@ -4,6 +4,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { UploadForm } from './UploadForm'
 import { uploadMaterial } from './uploadMaterial'
+import { MAX_FILE_BYTES } from './validateFile'
 
 vi.mock('./uploadMaterial')
 
@@ -69,6 +70,14 @@ describe('UploadForm', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('אפשר להעלות רק קובץ PDF')
     expect(uploadMaterial).not.toHaveBeenCalled()
     expect(onUploaded).not.toHaveBeenCalled()
+  })
+
+  it('explains a file over 20MB and does not send it', async () => {
+    setup()
+    fill(new File([new Uint8Array(MAX_FILE_BYTES + 1)], 'big.pdf', { type: 'application/pdf' }))
+    submit()
+    expect(await screen.findByRole('alert')).toHaveTextContent('הגודל המרבי הוא 20MB')
+    expect(uploadMaterial).not.toHaveBeenCalled()
   })
 
   it('keeps what was filled in when the upload fails, and lets the user try again', async () => {
