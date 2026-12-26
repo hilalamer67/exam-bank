@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="'Noto Sans Hebrew','Liberation Sans',sans-serif">
+<title>Burndown של ספרינט 1</title><rect width="800" height="420" fill="#fff"/>
+<text x="770.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" direction="rtl">Burndown של ספרינט 1: נקודות שנשארו</text>
+<text x="770.0" y="50.0" font-size="12.5" fill="#666" text-anchor="start" font-weight="400" direction="rtl">25.12.2026, שעון ישראל. קו מלא: עבודה שהסתיימה. קו מקווקו: שינוי בהיקף</text>
+<line x1="60" x2="770" y1="370.0" y2="370.0" stroke="#c2c2c2"/>
+<text x="52.0" y="374.0" font-size="12" fill="#666" text-anchor="end" font-weight="400">0</text>
+<line x1="60" x2="770" y1="321.6666666666667" y2="321.6666666666667" stroke="#e7e7e7"/>
+<text x="52.0" y="325.7" font-size="12" fill="#666" text-anchor="end" font-weight="400">5</text>
+<line x1="60" x2="770" y1="273.33333333333337" y2="273.33333333333337" stroke="#e7e7e7"/>
+<text x="52.0" y="277.3" font-size="12" fill="#666" text-anchor="end" font-weight="400">10</text>
+<line x1="60" x2="770" y1="225.0" y2="225.0" stroke="#e7e7e7"/>
+<text x="52.0" y="229.0" font-size="12" fill="#666" text-anchor="end" font-weight="400">15</text>
+<line x1="60" x2="770" y1="176.66666666666669" y2="176.66666666666669" stroke="#e7e7e7"/>
+<text x="52.0" y="180.7" font-size="12" fill="#666" text-anchor="end" font-weight="400">20</text>
+<line x1="60" x2="770" y1="128.33333333333331" y2="128.33333333333331" stroke="#e7e7e7"/>
+<text x="52.0" y="132.3" font-size="12" fill="#666" text-anchor="end" font-weight="400">25</text>
+<line x1="60" x2="770" y1="80.0" y2="80.0" stroke="#e7e7e7"/>
+<text x="52.0" y="84.0" font-size="12" fill="#666" text-anchor="end" font-weight="400">30</text>
+<text x="60.0" y="390.0" font-size="12" fill="#666" text-anchor="middle" font-weight="400">16:00</text>
+<text x="161.4" y="390.0" font-size="12" fill="#666" text-anchor="middle" font-weight="400">17:00</text>
+<text x="262.9" y="390.0" font-size="12" fill="#666" text-anchor="middle" font-weight="400">18:00</text>
+<text x="364.3" y="390.0" font-size="12" fill="#666" text-anchor="middle" font-weight="400">19:00</text>
+<text x="465.7" y="390.0" font-size="12" fill="#666" text-anchor="middle" font-weight="400">20:00</text>
+<text x="567.1" y="390.0" font-size="12" fill="#666" text-anchor="middle" font-weight="400">21:00</text>
+<text x="668.6" y="390.0" font-size="12" fill="#666" text-anchor="middle" font-weight="400">22:00</text>
+<text x="770.0" y="390.0" font-size="12" fill="#666" text-anchor="middle" font-weight="400">23:00</text>
+<path d="M60.0 99.3H122.5" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 99.3V128.3" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 128.3H127.6" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M127.6 128.3V176.7" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M127.6 176.7H131.0" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M131.0 176.7V254.0" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M131.0 254.0H487.7" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M487.7 254.0V302.3" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M487.7 302.3H518.1" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518.1 302.3V312.0" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518.1 312.0H589.1" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M589.1 312.0V321.7" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M589.1 321.7H661.8" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M661.8 321.7V292.7" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M661.8 292.7H677.0" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M677.0 292.7V321.7" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M677.0 321.7H739.6" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M739.6 321.7V370.0" stroke="#257de0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="739.6" cy="370.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="60.0" cy="99.3" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="68.0" y="90.3" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">28</text>
+<text x="141.0" y="117.8" font-size="12" fill="#191919" text-anchor="end" font-weight="400" direction="rtl">I-04 הסתיים</text>
+<text x="141.0" y="156.5" font-size="12" fill="#191919" text-anchor="end" font-weight="400" direction="rtl">S-01 הסתיים</text>
+<text x="141.0" y="219.3" font-size="12" fill="#191919" text-anchor="end" font-weight="400" direction="rtl">S-14 יצא מהספרינט</text>
+<text x="487.7" y="246.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">I-05</text>
+<text x="522.1" y="296.3" font-size="12" fill="#191919" text-anchor="start" font-weight="400">S-06</text>
+<text x="593.1" y="307.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">S-07</text>
+<text x="668.6" y="283.7" font-size="12" fill="#191919" text-anchor="middle" font-weight="400" direction="rtl">S-08 נוסף והסתיים</text>
+<text x="746.6" y="349.8" font-size="12" fill="#191919" text-anchor="start" font-weight="400">S-03</text>
+</svg>
