@@ -44,5 +44,5 @@ Supabase
 | סביבה | מצב |
 |---|---|
 | CI | Supabase זמני שנוצר ונמחק בכל ריצה |
-| פרויקט Supabase אמיתי | פעיל מ-25.12. האתר עצמו עוד רץ רק במחשבי הצוות |
-| כתובת ציבורית לאתר | עוד אין (I-03) |
+| פרויקט Supabase אמיתי | פעיל מ-25.12 |
+| האתר | [exam-bank.hilalamer67.workers.dev](https://exam-bank.hilalamer67.workers.dev), פעיל מ-26.12 ב-Cloudflare Workers. כל מיזוג ל-`main` אמור לפרסם גרסה חדשה (I-03) |

@@ -157,6 +157,7 @@ I-01 repo ─► I-02 CI ─► I-04 מודל נתונים ─► S-01 התחב�
 | מה | איפה |
 |---|---|
 | מאגר הקוד | [github.com/hilalamer67/exam-bank](https://github.com/hilalamer67/exam-bank) |
+| האתר | [exam-bank.hilalamer67.workers.dev](https://exam-bank.hilalamer67.workers.dev) |
 | לוח הניהול | [GitHub Projects](https://github.com/users/hilalamer67/projects/1) |
 | ארכיטקטורה ו-API | [architecture.md](architecture.md) |
 | מודל נתונים והרשאות | [data-model-proposal.md](data-model-proposal.md) |
@@ -227,7 +228,7 @@ I-01 repo ─► I-02 CI ─► I-04 מודל נתונים ─► S-01 התחב�
 | Claude Code, קוד S-06 | עמוד קורס: בחירת קורס, מבחנים וסיכומים לפי שנה (`src/courses`), בדיקות יחידה ואינטגרציה | ____ | ____ |
 | Claude Code, קוד S-07 | פתיחת קובץ בלשונית חדשה עם קישור זמני ל-5 דקות (`src/courses/openFile.ts`, `queries.ts`), בדיקות יחידה ואינטגרציה | ____ | ____ |
 | Claude Code, קוד S-08 | סינון לפי סוג ושנה בעמוד הקורס (`src/courses/CoursePage.tsx`), בדיקות יחידה | ____ | ____ |
-| Claude Code, קוד T-03c | טופס העלאה עם הודעות בעברית (`src/upload/UploadForm.tsx`, `uploadMaterial.ts`), חיבור לעמוד הקורס, בדיקות יחידה ואינטגרציה | ____ | ____ |
+| Claude Code, קוד T-03c | טופס העלאה עם הודעות בעברית (`src/upload/UploadForm.tsx`, `uploadMaterial.ts`), חיבור לעמוד הקורס, בדיקות יחידה ואינטגרציה | לא נדחה ולא שונה דבר | סאאיד: "עבדנו ביחד, סידרנו את המשימות בסדר הנכון ועברנו על הערכים שלמדנו בקורס, וזה באמת עזר" |
 | Claude Code, פרויקט Supabase | הדרכה בהקמה, וכיבוי אישור המייל ואורך סיסמה 8 דרך ה-CLI (ה-16) | ____ | ____ |
 | Claude Code, תוכנית איכות (סעיף 4) | טיוטה: מדדים, 11 סיכונים בלי דירוג, DoD, אסטרטגיית בדיקות, בדיקות משתמשים וניטור (docs/quality-plan-draft.md) | ____ | ____ |
 | Claude Code, סעיפים 2.1–2.3, 3.1, 3.4, 3.5 | טיוטה: מבנה הבקלוג, שלוש ישויות 3Cs, תלויות, קישורים ותוויות; docs/architecture.md | ____ | ____ |
