@@ -38,3 +38,21 @@ npm run dev
 - כל PR עובר Code Review של חבר צוות נוסף ו-CI ירוק לפני מיזוג.
 - קוד שנוצר בעזרת AI מסומן בתווית `ai-assisted` ומקבל שורה בנספח ה-AI.
 - לא שומרים מפתחות, סיסמאות או מידע אישי של משתתפי סקר ב-repo.
+
+## הוספת מרצה או מתרגל לקורס
+אין לזה מסך (ה-7). המרצה נרשם באתר כמו כל משתמש, ואז מריצים ב-SQL Editor של Supabase, עם המייל וקוד הקורס המתאימים:
+
+```sql
+with lecturer as (
+  update public.profiles set role = 'lecturer'
+  where id = (select id from auth.users where email = lower('EMAIL'))
+  returning id
+)
+insert into public.course_lecturers (course_id, lecturer_id)
+select c.id, l.id from public.courses c cross join lecturer l
+where c.code = 'COURSE_CODE'
+on conflict do nothing
+returning *;
+```
+
+אם לא חזרה שורה, המייל או קוד הקורס לא נמצאו, או שהמרצה כבר רשום לקורס.

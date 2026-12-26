@@ -1,11 +1,12 @@
 // ai-assisted: S-06, S-07 and S-08, pick a course, see all of its material on one page,
-// filter it by type and year, and open the files. T-03c adds the upload form.
+// filter it by type and year, and open the files. T-03c adds the upload form, S-14 the review list.
 import { useCallback, useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { ReviewQueue } from '../review/ReviewQueue'
 import { UploadForm } from '../upload/UploadForm'
-import { openInNewTab } from './openFile'
-import { fetchCourses, fetchFileUrl, fetchMaterials, type Material } from './queries'
+import { fetchCourses, fetchMaterials, type Material } from './queries'
 import { useLoad } from './useLoad'
+import { useOpenFile } from './useOpenFile'
 
 const SECTIONS = [
   { kind: 'exam', title: 'מבחנים', empty: 'עדיין אין מבחנים בקורס הזה.', noMatch: 'אין מבחנים מהשנה הזאת.' },
@@ -17,6 +18,7 @@ const STATUS_LABEL = { approved: '', pending: 'ממתין לאישור', rejecte
 export function CoursePage({ client }: { client: SupabaseClient }) {
   const [courseId, setCourseId] = useState('')
   const [uploads, setUploads] = useState(0)
+  const [reviews, setReviews] = useState(0)
   const { state, retry } = useLoad(useCallback(() => fetchCourses(client), [client]))
 
   if (state.status === 'loading') return <p role="status">טוען קורסים...</p>
@@ -25,6 +27,7 @@ export function CoursePage({ client }: { client: SupabaseClient }) {
 
   return (
     <>
+      <ReviewQueue key={uploads} client={client} onReviewed={() => setReviews((n) => n + 1)} />
       <label>
         קורס
         <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
@@ -41,8 +44,8 @@ export function CoursePage({ client }: { client: SupabaseClient }) {
         onCourseChange={setCourseId}
         onUploaded={() => setUploads((n) => n + 1)}
       />
-      {/* A new key loads the list again and clears the filters, so the new material is visible. */}
-      {courseId && <CourseMaterials key={`${courseId}-${uploads}`} client={client} courseId={courseId} />}
+      {/* A new key loads the list again and clears the filters, so a new or approved material is visible. */}
+      {courseId && <CourseMaterials key={`${courseId}-${uploads}-${reviews}`} client={client} courseId={courseId} />}
     </>
   )
 }
@@ -99,20 +102,7 @@ function CourseMaterials({ client, courseId }: { client: SupabaseClient; courseI
 
 function MaterialRow({ client, material }: { client: SupabaseClient; material: Material }) {
   const { title, year, status, file_path: path } = material
-  const [opening, setOpening] = useState(false)
-  const [failed, setFailed] = useState(false)
-
-  async function open() {
-    setOpening(true)
-    setFailed(false)
-    try {
-      await openInNewTab(() => fetchFileUrl(client, path))
-    } catch {
-      setFailed(true)
-    } finally {
-      setOpening(false)
-    }
-  }
+  const { open, opening, failed } = useOpenFile(client, path)
 
   return (
     <li>

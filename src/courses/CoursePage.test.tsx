@@ -5,11 +5,13 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CoursePage } from './CoursePage'
 import { openInNewTab } from './openFile'
+import { fetchPendingReview, reviewMaterial } from '../review/reviewMaterials'
 import { fetchCourses, fetchFileUrl, fetchMaterials, type Material } from './queries'
 
 vi.mock('./queries')
 vi.mock('./openFile')
 vi.mock('../upload/uploadMaterial')
+vi.mock('../review/reviewMaterials')
 
 const client = {} as SupabaseClient
 const material = (overrides: Partial<Material>): Material => ({
@@ -28,6 +30,7 @@ beforeEach(() => {
     { id: 'c2', code: '102', name: 'מסדי נתונים' },
   ])
   vi.mocked(fetchMaterials).mockResolvedValue([])
+  vi.mocked(fetchPendingReview).mockResolvedValue(null)
 })
 afterEach(() => {
   cleanup()
@@ -160,6 +163,21 @@ describe('CoursePage', () => {
 
     expect(await screen.findByRole('button', { name: 'חדש' })).toBeInTheDocument()
     expect(within(form).getByRole('status')).toHaveTextContent('ממתין לאישור')
+  })
+
+  it('reloads the open course after the lecturer approves a material', async () => {
+    vi.mocked(fetchPendingReview).mockResolvedValue([
+      { id: 'm1', kind: 'exam', title: 'חדש', year: 2026, file_path: 'user/a.pdf', courses: { name: 'אלגוריתמים' } },
+    ])
+    vi.mocked(reviewMaterial).mockResolvedValue(true)
+    render(<CoursePage client={client} />)
+    await choose('c1')
+    await screen.findByText('עדיין אין מבחנים בקורס הזה.')
+
+    vi.mocked(fetchMaterials).mockResolvedValue([material({ title: 'חדש' })])
+    fireEvent.click(await screen.findByRole('button', { name: 'אישור: חדש' }))
+    await waitFor(() => expect(screen.getByRole('region', { name: 'מבחנים' })).toHaveTextContent('חדש'))
+    expect(screen.getByText('חדש: אושר ופורסם')).toBeInTheDocument()
   })
 
   it('says when a course has no material', async () => {
