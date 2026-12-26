@@ -157,6 +157,7 @@ I-01 repo ─► I-02 CI ─► I-04 מודל נתונים ─► S-01 התחב�
 | מה | איפה |
 |---|---|
 | מאגר הקוד | [github.com/hilalamer67/exam-bank](https://github.com/hilalamer67/exam-bank) |
+| האתר | [exam-bank.hilalamer67.workers.dev](https://exam-bank.hilalamer67.workers.dev) |
 | לוח הניהול | [GitHub Projects](https://github.com/users/hilalamer67/projects/1) |
 | ארכיטקטורה ו-API | [architecture.md](architecture.md) |
 | מודל נתונים והרשאות | [data-model-proposal.md](data-model-proposal.md) |
