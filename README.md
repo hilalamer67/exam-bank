@@ -27,6 +27,7 @@ npm run dev
 | `npm test` | בדיקות יחידה (Vitest) |
 | `npm run test:coverage` | בדיקות יחידה + דוח כיסוי ב-`coverage/` |
 | `npm run test:integration` | בדיקות אינטגרציה מול Supabase מקומי (צריך `SUPABASE_URL`,‏ `SUPABASE_ANON_KEY` ו-`SUPABASE_SERVICE_ROLE_KEY`) |
+| `npm run test:e2e` | המסלול המלא ב-Chrome מול Supabase מקומי (Playwright, אותם משתנים כמו באינטגרציה) |
 | `npm run build` | build לייצור |
 
 ה-CI (`.github/workflows/ci.yml`) מריץ את כל אלה בכל PR ובכל push ל-main.
