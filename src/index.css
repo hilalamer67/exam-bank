@@ -25,6 +25,9 @@ button.secondary { color: #1f5fbf; background: #fff; }
 .materials li:first-child { border-top: 0; }
 .materials .link { flex: 1; min-width: 0; text-align: start; overflow-wrap: anywhere; }
 .materials .actions { flex-basis: 100%; }
+.materials .actions .link { flex: none; }
+.confirm { flex-wrap: wrap; }
+.confirm p { flex-basis: 100%; margin: 0; }
 .materials .error { flex-basis: 100%; margin: 0; }
 .meta { flex-shrink: 0; color: #515b6b; }
 .badge { margin-inline-end: 0.5rem; padding: 0.1rem 0.5rem; font-size: 0.85rem; color: #1c2330; background: #ffe9b3; border-radius: 999px; }
