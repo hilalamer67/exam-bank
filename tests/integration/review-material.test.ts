@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { fetchFileUrl, fetchMaterials } from '../../src/courses/queries'
-import { fetchPendingReview, reviewMaterial } from '../../src/review/reviewMaterials'
+import { fetchPendingReview, removeMaterial, reviewMaterial, teachesCourse } from '../../src/review/reviewMaterials'
 import { uploadMaterial } from '../../src/upload/uploadMaterial'
 import { anonKey, hasLocalSupabase, LOCAL_JOIN_CODE, serviceKey, url } from './local-supabase'
 
@@ -108,6 +108,26 @@ describe.skipIf(!hasLocalSupabase)('reviewing material', () => {
     expect(await reviewMaterial(lecturer, id, 'rejected')).toBe(true)
     expect(await reviewMaterial(lecturer, id, 'approved')).toBe(false)
     expect((await fetchMaterials(student, taughtId)).map((row) => row.id)).not.toContain(id)
+  })
+
+  it('lets only the course lecturer take down approved material', async () => {
+    await upload(uploader, taughtId, 'להסרה')
+    const { id } = (await waiting('להסרה'))!
+    expect(await removeMaterial(lecturer, id)).toBe(false) // still waiting, not approved
+    await reviewMaterial(lecturer, id, 'approved')
+
+    expect(await removeMaterial(student, id)).toBe(false)
+    expect(await removeMaterial(uploader, id)).toBe(false)
+    expect((await fetchMaterials(student, taughtId)).map((row) => row.id)).toContain(id)
+
+    expect(await removeMaterial(lecturer, id)).toBe(true)
+    expect((await fetchMaterials(student, taughtId)).map((row) => row.id)).not.toContain(id)
+  })
+
+  it('knows which courses a user teaches', async () => {
+    expect(await teachesCourse(lecturer, taughtId)).toBe(true)
+    expect(await teachesCourse(lecturer, otherId)).toBe(false)
+    expect(await teachesCourse(student, taughtId)).toBe(false)
   })
 
   it('does not let the uploader approve their own material', async () => {

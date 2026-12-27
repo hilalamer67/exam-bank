@@ -1,8 +1,11 @@
 // ai-assisted: S-06, S-07 and S-08, pick a course, see all of its material on one page,
-// filter it by type and year, and open the files. T-03c adds the upload form, S-14 the review list.
+// filter it by type and year, and open the files. T-03c adds the upload form,
+// S-14 the review list and, for the course's lecturers, taking down approved material.
 import { useCallback, useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { RemoveMaterial } from '../review/RemoveMaterial'
 import { ReviewQueue } from '../review/ReviewQueue'
+import { teachesCourse } from '../review/reviewMaterials'
 import { UploadForm } from '../upload/UploadForm'
 import { fetchCourses, fetchMaterials, type Material } from './queries'
 import { useLoad } from './useLoad'
@@ -50,21 +53,31 @@ export function CoursePage({ client }: { client: SupabaseClient }) {
   )
 }
 
+// Without an answer the page still works, only the remove buttons are missing.
+async function loadCourse(client: SupabaseClient, courseId: string) {
+  const [materials, canRemove] = await Promise.all([
+    fetchMaterials(client, courseId),
+    teachesCourse(client, courseId).catch(() => false),
+  ])
+  return { materials, canRemove }
+}
+
 function CourseMaterials({ client, courseId }: { client: SupabaseClient; courseId: string }) {
-  const { state, retry } = useLoad(useCallback(() => fetchMaterials(client, courseId), [client, courseId]))
+  const { state, retry } = useLoad(useCallback(() => loadCourse(client, courseId), [client, courseId]))
   const [kindFilter, setKindFilter] = useState('')
   const [yearFilter, setYearFilter] = useState('')
 
   if (state.status === 'loading') return <p role="status">טוען חומרים...</p>
   if (state.status === 'failed') return <LoadError text="לא הצלחנו לטעון את החומרים." retry={retry} />
 
+  const { materials, canRemove } = state.data
   // The material arrives newest first, so the years are already in order.
-  const years = [...new Set(state.data.map((material) => material.year))]
+  const years = [...new Set(materials.map((material) => material.year))]
   const sections = SECTIONS.filter(({ kind }) => !kindFilter || kind === kindFilter)
 
   return (
     <>
-      {state.data.length > 0 && (
+      {materials.length > 0 && (
         <div className="filters">
           <label>
             סוג
@@ -83,14 +96,21 @@ function CourseMaterials({ client, courseId }: { client: SupabaseClient; courseI
         </div>
       )}
       {sections.map(({ kind, title, empty, noMatch }) => {
-        const all = state.data.filter((material) => material.kind === kind)
+        const all = materials.filter((material) => material.kind === kind)
         const items = all.filter(({ year }) => !yearFilter || String(year) === yearFilter)
         return (
           <section key={kind} className="card" aria-labelledby={`${kind}-title`}>
             <h2 id={`${kind}-title`}>{title}</h2>
             {items.length === 0 ? <p>{all.length === 0 ? empty : noMatch}</p> : (
               <ul className="materials">
-                {items.map((material) => <MaterialRow key={material.id} client={client} material={material} />)}
+                {items.map((material) => (
+                  <MaterialRow
+                    key={material.id}
+                    client={client}
+                    material={material}
+                    onRemoved={canRemove ? retry : undefined}
+                  />
+                ))}
               </ul>
             )}
           </section>
@@ -100,8 +120,13 @@ function CourseMaterials({ client, courseId }: { client: SupabaseClient; courseI
   )
 }
 
-function MaterialRow({ client, material }: { client: SupabaseClient; material: Material }) {
-  const { title, year, status, file_path: path } = material
+function MaterialRow({ client, material, onRemoved }: {
+  client: SupabaseClient
+  material: Material
+  // Only given to the course's lecturers. The database checks it again.
+  onRemoved?: () => void
+}) {
+  const { id, title, year, status, file_path: path } = material
   const { open, opening, failed } = useOpenFile(client, path)
 
   return (
@@ -113,6 +138,9 @@ function MaterialRow({ client, material }: { client: SupabaseClient; material: M
         {STATUS_LABEL[status] && <span className="badge">{STATUS_LABEL[status]}</span>} {year}
       </span>
       {failed && <p role="alert" className="error">לא הצלחנו לפתוח את הקובץ. נסו שוב.</p>}
+      {onRemoved && status === 'approved' && (
+        <RemoveMaterial client={client} id={id} title={title} onRemoved={onRemoved} />
+      )}
     </li>
   )
 }

@@ -5,7 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CoursePage } from './CoursePage'
 import { openInNewTab } from './openFile'
-import { fetchPendingReview, reviewMaterial } from '../review/reviewMaterials'
+import { fetchPendingReview, removeMaterial, reviewMaterial, teachesCourse } from '../review/reviewMaterials'
 import { fetchCourses, fetchFileUrl, fetchMaterials, type Material } from './queries'
 
 vi.mock('./queries')
@@ -31,6 +31,7 @@ beforeEach(() => {
   ])
   vi.mocked(fetchMaterials).mockResolvedValue([])
   vi.mocked(fetchPendingReview).mockResolvedValue(null)
+  vi.mocked(teachesCourse).mockResolvedValue(false)
 })
 afterEach(() => {
   cleanup()
@@ -178,6 +179,62 @@ describe('CoursePage', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'אישור: חדש' }))
     await waitFor(() => expect(screen.getByRole('region', { name: 'מבחנים' })).toHaveTextContent('חדש'))
     expect(screen.getByText('חדש: אושר ופורסם')).toBeInTheDocument()
+  })
+
+  describe('taking down approved material', () => {
+    const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+
+    async function openAsLecturer() {
+      vi.mocked(teachesCourse).mockResolvedValue(true)
+      vi.mocked(fetchMaterials).mockResolvedValue([
+        material({ id: 'm1', title: 'א' }),
+        material({ id: 'm2', title: 'ב', status: 'pending' }),
+      ])
+      render(<CoursePage client={client} />)
+      await choose('c1')
+      await screen.findByRole('button', { name: 'הסרה: א' })
+    }
+
+    it('is not offered to students, or when the check fails', async () => {
+      vi.mocked(fetchMaterials).mockResolvedValue([material({ title: 'א' })])
+      vi.mocked(teachesCourse).mockResolvedValueOnce(false).mockRejectedValueOnce(new Error('offline'))
+      render(<CoursePage client={client} />)
+      for (const course of ['c1', 'c2']) {
+        await choose(course)
+        await waitFor(() => expect(teachesCourse).toHaveBeenLastCalledWith(client, course))
+        expect(await screen.findByRole('button', { name: 'א' })).toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /הסרה/ })).not.toBeInTheDocument()
+      }
+    })
+
+    it('is offered only on approved material, and asks first', async () => {
+      await openAsLecturer()
+      expect(screen.queryByRole('button', { name: 'הסרה: ב' })).not.toBeInTheDocument()
+      press('הסרה: א')
+      press('ביטול')
+      expect(screen.getByRole('button', { name: 'הסרה: א' })).toBeInTheDocument()
+      expect(removeMaterial).not.toHaveBeenCalled()
+    })
+
+    it('removes the right material and loads the list again', async () => {
+      await openAsLecturer()
+      press('הסרה: א')
+      vi.mocked(removeMaterial).mockResolvedValue(true)
+      vi.mocked(fetchMaterials).mockResolvedValue([material({ id: 'm1', title: 'א', status: 'rejected' })])
+      press('כן, להסיר')
+      expect(await screen.findByText('לא אושר')).toBeInTheDocument()
+      expect(removeMaterial).toHaveBeenCalledExactlyOnceWith(client, 'm1')
+      expect(screen.queryByRole('button', { name: 'הסרה: א' })).not.toBeInTheDocument()
+    })
+
+    it('says when it fails, and lets the lecturer try again', async () => {
+      await openAsLecturer()
+      press('הסרה: א')
+      vi.mocked(removeMaterial).mockRejectedValueOnce(new Error('offline'))
+      press('כן, להסיר')
+      expect(await screen.findByRole('alert')).toHaveTextContent('ההסרה לא נשמרה')
+      expect(screen.getByRole('button', { name: 'כן, להסיר' })).toBeEnabled()
+    })
   })
 
   it('says when a course has no material', async () => {

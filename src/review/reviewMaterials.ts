@@ -30,6 +30,25 @@ export async function fetchPendingReview(client: SupabaseClient): Promise<Pendin
   return data as unknown as PendingMaterial[]
 }
 
+// Users can only read their own rows in course_lecturers, so any row means "I teach this course".
+export async function teachesCourse(client: SupabaseClient, courseId: string): Promise<boolean> {
+  const { data, error } = await client.from('course_lecturers').select('course_id').eq('course_id', courseId)
+  if (error) throw error
+  return data.length > 0
+}
+
+// Takes down approved material. Returns false when it is not approved any more.
+export async function removeMaterial(client: SupabaseClient, id: string): Promise<boolean> {
+  const { data, error } = await client
+    .from('materials')
+    .update({ status: 'rejected' })
+    .eq('id', id)
+    .eq('status', 'approved')
+    .select('id')
+  if (error) throw error
+  return data.length === 1
+}
+
 // Returns false when the material is no longer waiting, for example because someone else decided first.
 export async function reviewMaterial(client: SupabaseClient, id: string, decision: Decision): Promise<boolean> {
   const { data, error } = await client
