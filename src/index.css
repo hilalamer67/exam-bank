@@ -28,7 +28,10 @@ button.secondary { color: #1f5fbf; background: #fff; }
 .materials .error { flex-basis: 100%; margin: 0; }
 .meta { flex-shrink: 0; color: #515b6b; }
 .badge { margin-inline-end: 0.5rem; padding: 0.1rem 0.5rem; font-size: 0.85rem; color: #1c2330; background: #ffe9b3; border-radius: 999px; }
-.open-upload { margin-bottom: 1rem; }
+/* Full width and larger: in the user test it was hard to find on a phone (U-02). */
+.open-upload { width: 100%; margin-bottom: 1.5rem; padding: 0.9rem 1.2rem; font-size: 1.15rem; font-weight: 700; }
+/* The empty text after the slash keeps the arrow out of what screen readers say. */
+.open-upload::before { content: "\2191" / ""; margin-inline-end: 0.5rem; }
 .upload { margin-bottom: 1rem; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .actions { display: flex; align-items: center; gap: 1rem; }
