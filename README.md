@@ -5,6 +5,7 @@
 - המסמך המלווה: [docs/companion-document.md](docs/companion-document.md)
 - הטיוטה הראשונה (לפני AI): [docs/first-draft-before-ai.md](docs/first-draft-before-ai.md)
 - ארכיטקטורה ו-API: [docs/architecture.md](docs/architecture.md)
+- המצגת: [docs/presentation.pptx](docs/presentation.pptx)
 
 ## הרצה מקומית
 
