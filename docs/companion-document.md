@@ -90,9 +90,17 @@
 | משתמש מחובר | הוא מנסה להפוך את עצמו למרצה | הפעולה נדחית |
 
 ### 2.3 כלי ניהול וקישור ל-Git
-- **כלי:** [GitHub Projects](https://github.com/users/hilalamer67/projects/1). כל ישות היא Issue, עם Story Points, ספרינט ועדיפות
+- **כלי:** Jira. [הלוח](https://exam-bank-hs.atlassian.net/jira/software/projects/EB/boards/2/backlog) נפתח רק למי שהוזמן. עבדנו ב-[GitHub Projects](https://github.com/users/hilalamer67/projects/1), וב-29.12.2026 העברנו ל-Jira את כל 38 הפריטים, עם סוג, סטטוס, Story Points, ספרינט ו-Epic. לכן תאריך היצירה ב-Jira הוא 29.12. הלוח ב-GitHub נשאר פתוח לצפייה
+- **הקישור בין Jira למאגר:** בכל פריט ב-Jira יש קישור ל-Issue שלו ב-GitHub, וגם ל-PR כשהוא מקושר ללוח
 - **קישור לקוד:** כל תכונה נבנית ב-branch משלה, למשל `feat/S-07-open-file`, וה-PR שלה מקושר ל-Issue. כשה-PR נכנס ל-`main`, ה-Issue נסגר והלוח מתעדכן
 - **דוגמה:** S-07: Issue [#24](https://github.com/hilalamer67/exam-bank/issues/24) ← PR [#49](https://github.com/hilalamer67/exam-bank/pull/49) ← Review של סאאיד ← `main`
+
+![ספרינט 1 ב-Jira](images/jira-sprint-1.png)
+![ספרינטים 2 ו-3 ב-Jira](images/jira-sprints-2-3.png)
+![פריט S-03 ב-Jira, עם קישורים ל-Issue ול-PR](images/jira-item.png)
+
+ספרינט 3 מציג 11 מתוך 12 נקודות, כי I-06 כבר בוצע ו-Jira מסתיר אותו ברשימה.
+
 - **מה לא מושלם:** בחלק מה-commits הראשונים אין מספר Issue. הקישור שלהם הוא דרך ה-PR
 
 ### 2.4 🧠 הכרעה: ה-MVP (עמוד אחד) – מה נכנס, מה בחוץ, ויתור אחד חשוב ולמה
@@ -204,7 +212,7 @@ I-01 repo ─► I-02 CI ─► I-04 מודל נתונים ─► S-01 התחב�
 |---|---|
 | מאגר הקוד | [github.com/hilalamer67/exam-bank](https://github.com/hilalamer67/exam-bank) |
 | האתר | [exam-bank.hilalamer67.workers.dev](https://exam-bank.hilalamer67.workers.dev) |
-| לוח הניהול | [GitHub Projects](https://github.com/users/hilalamer67/projects/1) |
+| לוח הניהול | [Jira](https://exam-bank-hs.atlassian.net/jira/software/projects/EB/boards/2/backlog) (למוזמנים), [GitHub Projects](https://github.com/users/hilalamer67/projects/1) (פתוח לצפייה) |
 | ארכיטקטורה ו-API | [architecture.md](architecture.md) |
 | מודל נתונים והרשאות | [data-model-proposal.md](data-model-proposal.md) |
 | החלטות הצוות | [decisions.md](decisions.md) |
@@ -489,6 +497,7 @@ I-01 repo ─► I-02 CI ─► I-04 מודל נתונים ─► S-01 התחב�
 | Claude Code, מצגת (U-05) | שלד של 13 שקפים, הערות על המצגת של סאאיד, תיקון מספרי הבדיקות בשקף 11 והוספת הנימוק השני בשקף 3, ושתי הצעות להחלטה שהלאל מסביר | הלאל בחר להסביר את מסך האישור, ולא את הוויתור על הסיכום האוטומטי | הנימוק להחלטה עצמה: "ידני לא נוח", ו"כדי להראות בהדגמה" |
 | Claude Code, מסמך ההגשה (PDF) | עיצוב וקיצור של המסמך המלווה, והצעה לספרינטים 2–3: פירוק ל-Tasks ואחראים (3.6) | הלאל ביקש להחליף את המבנה הקודם במבנה של הגשה לדוגמה | כדי שהמסמך יהיה דומה לדוגמת ההגשה |
 | NotebookLM ו-Claude Code, מצגת (U-05) | NotebookLM יצר את השקפים. Claude Code בדק אותם מול המסמך, ניסח את התיקונים, הוסיף צילומי מסך וצייר מחדש את גרף ה-Burndown. סאאיד הכין | תיקנו 8 שקפים מהגרסה הראשונה. בין השאר היה חסר בהם ש-Claude כתב גם קוד ובדיקות, הירידה מ-28 ל-23 נקודות לא הוסברה, ונכתב "זמני תגובה" במקום הזמן למציאת חומר. סאאיד השלים את שקף 13 | השקפים לא תאמו למסמך המלווה ולנתונים של הפרויקט. בשקף 13 היה חסר החלק של הלאל |
+| Claude Code, העברה ל-Jira (2.3) | ייבוא 38 הפריטים מ-GitHub Projects ל-Jira, סידור הספרינטים, צילומי המסך ושקף הלוח במצגת | הלאל ביקש להשתמש ב-Jira ולהוסיף צילומים לדוח ולמצגת | המשימה מבקשת כלי ניהול כמו Jira |
 
 ## נספח ב': טיוטה ראשונה (לפני AI)
 > העתק מדויק מ-`docs/first-draft-before-ai.md`. לא לערוך.
